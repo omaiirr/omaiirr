@@ -1,33 +1,15 @@
-<h1 align="center">Hello! 👋 I'm omairr</h1>
-<h3 align="center">
-  I am a hobby developer and a shitty designer 
-  <br />
-  <br />
-  <a href="https://discord.com/users/779442220104417280"><img src="https://lanyard.cnrad.dev/api/779442220104417280"></a>
-</h3>
+<div align="center">
 
-## About Me
+<img src="assets/header.svg" width="100%" alt="omairr: extremely (totally) skilled programmer">
 
-- I'm not currently not working on anything significant
+<img src="assets/clock.svg" width="100%" alt="When I commit: commits by hour of day and by weekday">
 
-## Stats
+<img src="assets/shape.svg" width="100%" alt="Languages across owned repos, and lines added and removed by month">
 
-[![GitHub Streak](https://streak-stats.demolab.com?user=omaiirr&theme=dracula&hide_border=true)](https://git.io/streak-stats)
+<a href="https://discord.com/users/779442220104417280"><img src="assets/discord.svg" width="100%" alt="omairr on Discord: current activity"></a>
 
-![GitHub Stats](https://github-readme-stats.vercel.app/api?username=omaiirr&show_icons=true&count_private=true&theme=dracula&hide_border=true)
+</div>
 
-<!-- ![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=omaiirr&langs_count=3&count_private=true&layout=compact&theme=dracula&hide_border=true)
-<!--
-**omaiirr/omaiirr** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<p align="center">
+  <sub><a href="https://omairr.is-a.dev/">omairr.is-a.dev</a></sub>
+</p>

@@ -1,0 +1,47 @@
+name: discord presence
+
+on:
+  schedule:
+    - cron: "*/20 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/generate.py
+      - fonts/**
+      - profile.toml
+      - .github/workflows/discord.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile
+  cancel-in-progress: false
+
+jobs:
+  presence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s tests
+      - name: Refresh Discord card
+        run: python scripts/generate.py --discord-only
+      - name: Commit if changed
+        run: |
+          git add assets/discord.svg data/discord.json
+          if git diff --cached --quiet; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(assets): refresh discord presence"
+          git pull --rebase origin "${GITHUB_REF_NAME:-main}"
+          git push

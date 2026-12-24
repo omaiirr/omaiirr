@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>omairr — README preview</title>
+<style>
+  @font-face {
+    font-family: 'Space Grotesk';
+    src: url('../fonts/space-grotesk-600.woff2') format('woff2');
+    font-weight: 600;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    src: url('../fonts/jetbrains-mono-400.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+  }
+  :root {
+    --page: #10151f;
+    --card: #0d1117;
+    --head-line: #21262d;
+    --card-line: #30363d;
+    --text: #eceff4;
+    --text2: #98a6bc;
+    --muted: #7c8aa2;
+    --dim: #56647d;
+    --teal: #88c0d0;
+    --bg: #121821;
+    --pane: #1a222e;
+    --line: #334052;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--page); }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    color: var(--text2);
+    background:
+      radial-gradient(900px 520px at 50% -180px, rgba(136, 192, 208, .09), transparent 70%),
+      radial-gradient(900px 520px at 88% 108%, rgba(129, 161, 193, .07), transparent 70%),
+      var(--page);
+    -webkit-font-smoothing: antialiased;
+  }
+  .preview-bar {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 34px 40px 0;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 10.5px;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+  }
+  .preview-bar strong { color: var(--text); font-weight: 400; }
+  .preview-bar span { color: var(--dim); }
+  main {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 26px 40px 64px;
+  }
+  .readme {
+    background: var(--card);
+    border: 1px solid var(--card-line);
+    border-radius: 12px;
+    padding: 28px 34px 32px;
+    box-shadow: 0 40px 90px -50px rgba(0, 0, 0, .95);
+  }
+  .readme-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--head-line);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .readme-head b { color: var(--text); font-weight: 400; }
+  .readme-head .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid var(--card-line);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 9.5px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .readme-head .tag::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+  .stack {
+    max-width: 840px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .stack img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+  }
+  .stack a {
+    display: block;
+    line-height: 0;
+    border-radius: 14px;
+  }
+  .stack a img { transition: filter 180ms ease; }
+  .stack a:hover img { filter: brightness(1.08); }
+  .site-link {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 12px;
+  }
+  .site-link a {
+    color: var(--teal);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(136, 192, 208, .3);
+    padding-bottom: 2px;
+    transition: border-color 160ms ease;
+  }
+  .site-link a:hover { border-color: var(--teal); }
+  .notes {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    font-size: 10.5px;
+    line-height: 1.7;
+  }
+  .note {
+    border: 1px solid var(--head-line);
+    background: rgba(27, 34, 48, .5);
+    border-radius: 10px;
+    padding: 14px 16px 13px;
+  }
+  .note h3 {
+    margin: 0 0 6px;
+    color: var(--teal);
+    font-size: 9.5px;
+    font-weight: 400;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+  }
+  .note p { margin: 0; color: var(--muted); }
+  .note strong { color: var(--text2); font-weight: 400; }
+  .note code {
+    font-family: inherit;
+    font-size: 9.5px;
+    color: var(--text2);
+    overflow-wrap: anywhere;
+  }
+  .chips { display: flex; gap: 5px; margin-top: 10px; }
+  .chips i { display: block; width: 14px; height: 5px; border-radius: 3px; }
+  .source {
+    margin: 18px 2px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    font-size: 10px;
+    color: var(--dim);
+  }
+  @media (max-width: 760px) {
+    .preview-bar, main { padding-left: 16px; padding-right: 16px; }
+    .readme { padding: 20px 14px 24px; }
+    .notes { grid-template-columns: 1fr; }
+    .source { flex-direction: column; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+  <div class="preview-bar">
+    <div><strong>Local preview</strong> · not pushed</div>
+    <span>omaiirr / omaiirr</span>
+  </div>
+
+  <main>
+    <div class="readme">
+      <div class="readme-head">
+        <div><b>omaiirr</b> / README.md</div>
+        <div class="tag">profile</div>
+      </div>
+
+      <div class="stack">
+        <img src="../assets/header.svg" width="840" height="230" alt="omairr: extremely (totally) skilled programmer">
+        <img src="../assets/clock.svg" width="840" height="344" alt="When I commit: commits by hour of day and by weekday">
+        <img src="../assets/shape.svg" width="840" height="418" alt="Languages across owned repos, and lines added and removed by month">
+        <a href="https://discord.com/users/779442220104417280">
+          <img src="../assets/discord.svg" width="840" height="116" alt="omairr on Discord: current activity">
+        </a>
+      </div>
+
+      <div class="site-link">
+        <a href="https://omairr.is-a.dev/">omairr.is-a.dev</a>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div class="note">
+        <h3>Data</h3>
+        <p>Live from GitHub, calendar year 2026 (Jan 1 → Dec 25, Asia/Dubai). Private work counts in aggregate only; no private repo names are shown. Discord presence via Lanyard.</p>
+      </div>
+      <div class="note">
+        <h3>Palette &amp; type</h3>
+        <p><strong>GitHub-adjacent slate surfaces</strong> with the Nord accents from the actual setup (NordCustom / kitty, ocean-blue avatar, bar accent). Space Grotesk 600 + JetBrains Mono 400, same as the reference; no serif.</p>
+        <div class="chips" aria-hidden="true">
+          <i style="background:#121821;border:1px solid #334052"></i>
+          <i style="background:#1a222e;border:1px solid #334052"></i>
+          <i style="background:#88c0d0"></i>
+          <i style="background:#81a1c1"></i>
+          <i style="background:#ebcb8b"></i>
+          <i style="background:#d68fa6"></i>
+          <i style="background:#a3be8c"></i>
+          <i style="background:#b48ead"></i>
+        </div>
+      </div>
+      <div class="note">
+        <h3>Refresh</h3>
+        <p>Stats hourly, Discord every 20 minutes and only committed when the presence changes. Rebuild locally with <code>python3 scripts/generate.py</code>; tests via <code>python3 -m unittest discover -s tests</code>.</p>
+      </div>
+    </div>
+
+    <div class="source">
+      <span>preview/index.html</span>
+      <span>assets/header.svg · clock.svg · shape.svg · discord.svg</span>
+    </div>
+  </main>
+</body>
+</html>
