@@ -613,13 +613,16 @@ def discord(presence, fonts, tz=None) -> str:
 def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--discord-only", action="store_true", help="refresh only assets/discord.svg (no GitHub API)")
+    parser.add_argument("--no-discord", action="store_true", help="refresh only the stats cards (no Lanyard call)")
     args = parser.parse_args(argv)
+    if args.discord_only and args.no_discord:
+        parser.error("--discord-only and --no-discord cannot be combined")
     cfg = tomllib.loads((ROOT / "profile.toml").read_text())
     tz = ZoneInfo(cfg["timezone"])
     fonts = font_css()
     out = ROOT / "assets"
     out.mkdir(exist_ok=True)
-    presence = refresh_presence(cfg)
+    presence = None if args.no_discord else refresh_presence(cfg)
     if args.discord_only:
         (out / "discord.svg").write_text(discord(presence, fonts, tz))
         print("Refreshed assets/discord.svg", file=sys.stderr)
@@ -631,7 +634,9 @@ def main(argv=None) -> None:
     commits, lang_bytes = fetch_commits(since)
     S = compute(commits, now, lang_bytes)
     cards = {"header.svg": header(S, cfg, fonts), "clock.svg": clock(S, fonts),
-             "shape.svg": shape(S, fonts), "discord.svg": discord(presence, fonts, tz)}
+             "shape.svg": shape(S, fonts)}
+    if not args.no_discord:
+        cards["discord.svg"] = discord(presence, fonts, tz)
     for name, text in cards.items():
         (out / name).write_text(text)
     print(f"{S['n']} commits, {S['active']} active days, {len(lang_bytes)} languages", file=sys.stderr)

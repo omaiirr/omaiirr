@@ -2,8 +2,8 @@ name: discord presence
 
 on:
   schedule:
-    # Every 5 minutes (GitHub's minimum), offset off the top of the hour
-    # where scheduled runs are most likely to be delayed or dropped.
+    # GitHub's scheduler is best-effort and often skips runs, so this only
+    # spawns the watcher; the job itself keeps refreshing for ~5h50m.
     - cron: "2-59/5 * * * *"
   workflow_dispatch:
   push:
@@ -18,13 +18,13 @@ permissions:
   contents: write
 
 concurrency:
-  group: profile
+  group: presence
   cancel-in-progress: false
 
 jobs:
   presence:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,17 +33,33 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m unittest discover -s tests
-      - name: Refresh Discord card
-        run: python scripts/generate.py --discord-only
-      - name: Commit if changed
+      - name: Watch Discord presence
         run: |
-          git add assets/discord.svg data/discord.json
-          if git diff --cached --quiet; then
-            echo "No change."
-            exit 0
-          fi
+          set -uo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore(assets): refresh discord presence"
-          git pull --rebase origin "${GITHUB_REF_NAME:-main}"
-          git push
+          deadline=$((SECONDS + 21150))
+          while [ "$SECONDS" -lt "$deadline" ]; do
+            python scripts/generate.py --discord-only
+            if ! git diff --quiet -- assets/discord.svg data/discord.json; then
+              git add assets/discord.svg data/discord.json
+              git commit -m "chore(assets): refresh discord presence"
+              ok=0
+              for attempt in 1 2 3; do
+                if git pull --rebase origin main && git push origin main; then
+                  ok=1
+                  break
+                fi
+                git rebase --abort 2>/dev/null || true
+                sleep $((attempt * 3))
+              done
+              if [ "$ok" -ne 1 ]; then
+                echo "::warning::Could not push presence update; retrying on the next tick."
+                git fetch origin main && git reset --hard origin/main
+              fi
+            fi
+            left=$((deadline - SECONDS))
+            if [ "$left" -gt 0 ]; then
+              sleep $(( left < 60 ? left : 60 ))
+            fi
+          done
