@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-29T15:51:32.231Z",
+  "fetchedAt": "2026-12-29T15:52:33.899Z",
   "id": "779442220104417280",
   "displayName": "omairr",
   "username": "omairr.",
@@ -10,11 +10,11 @@
   "spotify": null,
   "customStatus": "omagawg is 2016",
   "activity": {
-    "name": "Dead by Daylight",
-    "details": null,
-    "state": null,
+    "name": "Dead By Daylight",
+    "details": "Survivor - In Lobby",
+    "state": "In a Group",
     "imageUrl": null,
     "image": null
   },
-  "signature": "{\"activity\":[\"Dead by Daylight\",null,null,null],\"avatarUrl\":\"https://cdn.discordapp.com/avatars/779442220104417280/a22ceb48fc4508a569798d22be2e96f3.png?size=64\",\"customStatus\":\"omagawg is 2016\",\"displayName\":\"omairr\",\"spotify\":null,\"status\":\"dnd\",\"username\":\"omairr.\"}"
+  "signature": "{\"activity\":[\"Dead By Daylight\",\"Survivor - In Lobby\",\"In a Group\",null],\"avatarUrl\":\"https://cdn.discordapp.com/avatars/779442220104417280/a22ceb48fc4508a569798d22be2e96f3.png?size=64\",\"customStatus\":\"omagawg is 2016\",\"displayName\":\"omairr\",\"spotify\":null,\"status\":\"dnd\",\"username\":\"omairr.\"}"
 }
