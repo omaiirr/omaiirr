@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2027-01-01T18:17:29.737Z",
+  "fetchedAt": "2027-01-01T18:18:31.833Z",
   "id": "779442220104417280",
   "displayName": "omairr",
   "username": "omairr.",
@@ -10,11 +10,11 @@
   "spotify": null,
   "customStatus": "omagawg is 2017",
   "activity": {
-    "name": "Dead By Daylight",
-    "details": "Survivor - In Lobby",
-    "state": "In a Group",
+    "name": "Vice",
+    "details": "Clipping Zenless Zone Zero with Vice",
+    "state": "Zenless Zone Zero",
     "imageUrl": null,
     "image": null
   },
-  "signature": "{\"activity\":[\"Dead By Daylight\",\"Survivor - In Lobby\",\"In a Group\",null],\"avatarUrl\":\"https://cdn.discordapp.com/avatars/779442220104417280/a22ceb48fc4508a569798d22be2e96f3.png?size=64\",\"customStatus\":\"omagawg is 2017\",\"displayName\":\"omairr\",\"spotify\":null,\"status\":\"dnd\",\"username\":\"omairr.\"}"
+  "signature": "{\"activity\":[\"Vice\",\"Clipping Zenless Zone Zero with Vice\",\"Zenless Zone Zero\",null],\"avatarUrl\":\"https://cdn.discordapp.com/avatars/779442220104417280/a22ceb48fc4508a569798d22be2e96f3.png?size=64\",\"customStatus\":\"omagawg is 2017\",\"displayName\":\"omairr\",\"spotify\":null,\"status\":\"dnd\",\"username\":\"omairr.\"}"
 }
