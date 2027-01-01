@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2027-01-01T22:52:49.317Z",
+  "fetchedAt": "2027-01-01T22:53:50.918Z",
   "id": "779442220104417280",
   "displayName": "omairr",
   "username": "omairr.",
@@ -10,11 +10,11 @@
   "spotify": null,
   "customStatus": "omagawg is 2017",
   "activity": {
-    "name": "Dead by Daylight",
+    "name": "Dead By Daylight",
     "details": null,
-    "state": null,
+    "state": "In Menus",
     "imageUrl": null,
     "image": null
   },
-  "signature": "{\"activity\":[\"Dead by Daylight\",null,null,null],\"avatarUrl\":\"https://cdn.discordapp.com/avatars/779442220104417280/a22ceb48fc4508a569798d22be2e96f3.png?size=64\",\"customStatus\":\"omagawg is 2017\",\"displayName\":\"omairr\",\"spotify\":null,\"status\":\"dnd\",\"username\":\"omairr.\"}"
+  "signature": "{\"activity\":[\"Dead By Daylight\",null,\"In Menus\",null],\"avatarUrl\":\"https://cdn.discordapp.com/avatars/779442220104417280/a22ceb48fc4508a569798d22be2e96f3.png?size=64\",\"customStatus\":\"omagawg is 2017\",\"displayName\":\"omairr\",\"spotify\":null,\"status\":\"dnd\",\"username\":\"omairr.\"}"
 }
